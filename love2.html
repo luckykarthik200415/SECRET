@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Will You Be My Valentine? ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3), url('rose-garden.jpg') no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Dark overlay for readability */
+    body::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.35);
+      z-index: 0;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.95);
+      padding: 40px 30px;
+      border-radius: 22px;
+      text-align: center;
+      width: 90%;
+      max-width: 400px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      color: #8B0000;
+      font-size: 2.2rem;
+      margin-bottom: 15px;
+    }
+
+    p {
+      color: #444;
+      margin-bottom: 15px;
+      font-size: 1rem;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 10px;
+    }
+
+    button {
+      padding: 12px 22px;
+      border: none;
+      border-radius: 25px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .yes {
+      background: #8B0000;
+      color: white;
+    }
+
+    .yes:hover {
+      background: #a00000;
+      transform: scale(1.05);
+    }
+
+    .no {
+      background: #eee;
+      color: #333;
+      position: relative;
+    }
+
+    .floating span {
+      position: absolute;
+      color: #8B0000;
+      animation: float 6s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) scale(1); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+    }
+
+    .result {
+      display: none;
+    }
+
+    .result h2 {
+      font-family: 'Pacifico', cursive;
+      color: #8B0000;
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="floating"></div>
+
+  <div class="card" id="proposal">
+    <h1>🌹 Hey Preethi ❤️ 🌹</h1>
+    <p>I was wondering... would you make this Valentine's week special with me, Preethi?</p>
+    <p style="margin-top:10px;font-weight:500;">— From Lucky 💌</p>
+
+    <audio id="bgMusic" loop>
+      <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="buttons">
+      <button class="yes" onclick="sayYes()">Yes 💖</button>
+      <button class="no" id="noBtn">No 🙈</button>
+    </div>
+  </div>
+
+  <div class="card result" id="result">
+    <h2>🌹 Yay!!! 💕 🌹</h2>
+    <p>You just made me the happiest person ever 🥰<br/>Happy Rose Day MAA!</p>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+    const proposal = document.getElementById('proposal');
+    const result = document.getElementById('result');
+    const bgMusic = document.getElementById('bgMusic');
+
+    // No button runs away
+    noBtn.addEventListener('mouseover', () => {
+      noBtn.innerText = 'Try again 😜';
+      const x = Math.random() * 240 - 120;
+      const y = Math.random() * 240 - 120;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    function sayYes() {
+      bgMusic.play();
+      proposal.style.display = 'none';
+      result.style.display = 'block';
+    }
+
+    // Floating hearts, roses, kisses (dark red)
+    function createFloating() {
+      const emojis = ['❤️', '🌹', '💋'];
+      const el = document.createElement('span');
+      el.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.fontSize = (Math.random() * 15 + 18) + 'px';
+      el.style.animationDuration = (Math.random() * 3 + 3) + 's';
+      document.querySelector('.floating').appendChild(el);
+      setTimeout(() => el.remove(), 6000);
+    }
+
+    setInterval(createFloating, 300);
+
+    console.assert(typeof sayYes === 'function', 'sayYes should exist');
+  </script>
+</body>
+</html>
